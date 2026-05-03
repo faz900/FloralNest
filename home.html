@@ -3,131 +3,392 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - FloralNest</title>
-
+    <title>FloralNest - Premium Florist & Gifts</title>
+    
+    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
+    
     <style>
-        *{
-            margin:0;
-            padding:0;
-            box-sizing:border-box;
-            font-family: Arial, sans-serif;
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@700&display=swap');
+
+        :root {
+            --primary: #ff1493;
+            --secondary: #ff69b4;
+            --bg-soft: #fffafb;
+            --dark: #2d3436;
         }
 
-        body{
-            height:100vh;
-            display:flex;
-            justify-content:center;
-            align-items:center;
-            background: linear-gradient(135deg, #ff9ec4, #ffe6f0, #ffd6e8);
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
         }
 
-        .container{
-            width:380px;
-            padding:35px;
-            border-radius:20px;
-            background:rgba(255,255,255,0.25);
-            backdrop-filter: blur(15px);
-            box-shadow:0 8px 32px rgba(0,0,0,0.2);
-            border:1px solid rgba(255,255,255,0.3);
+        body { background-color: var(--bg-soft); color: var(--dark); overflow-x: hidden; }
+
+        /* --- Navigation --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 8%; background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
         }
 
-        h2{
-            text-align:center;
-            color:#ff1493;
-            margin-bottom:25px;
+        .logo {
+            font-family: 'Playfair Display', serif; font-size: 28px;
+            font-weight: bold; color: var(--primary); text-decoration: none;
         }
 
-        .flower{
-            text-align:center;
-            font-size:40px;
-            margin-bottom:10px;
+        .nav-links { list-style: none; display: flex; gap: 25px; align-items: center; }
+        .nav-links a { text-decoration: none; color: #555; font-weight: 500; transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+
+        .nav-actions { display: flex; align-items: center; gap: 20px; }
+
+        .cart-icon {
+            position: relative; cursor: pointer; font-size: 22px; color: #555; transition: 0.3s;
+        }
+        .cart-icon:hover { color: var(--primary); }
+        .badge {
+            position: absolute; top: -8px; right: -10px; background: var(--primary);
+            color: white; font-size: 11px; padding: 2px 6px; border-radius: 50%;
         }
 
-        .input-box{
-            position:relative;
-            margin-bottom:15px;
+        .btn-upload {
+            background: var(--primary); color: white; border: none;
+            padding: 10px 20px; border-radius: 50px; cursor: pointer;
+            font-weight: 600; display: flex; align-items: center; gap: 8px;
         }
 
-        .input-box i{
-            position:absolute;
-            left:15px;
-            top:50%;
-            transform:translateY(-50%);
-            color:#ff69b4;
+        /* --- Hero --- */
+        .hero {
+            height: 60vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), 
+                        url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover; background-position: center; color: white;
+        }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 50px; margin-bottom: 10px; }
+
+        /* --- Gallery Section --- */
+        section { padding: 80px 8%; }
+        .section-title { font-family: 'Playfair Display', serif; font-size: 32px; text-align: center; margin-bottom: 40px; }
+
+        #product-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px;
         }
 
-        .input-box input{
-            width:100%;
-            padding:14px 14px 14px 45px;
-            border:none;
-            outline:none;
-            border-radius:12px;
-            background:rgba(255,255,255,0.8);
+        .card {
+            background: white; border-radius: 20px; padding: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.03); transition: 0.3s; border: 1px solid #fff0f5;
+        }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(255, 20, 147, 0.1); }
+        .card img { width: 100%; height: 250px; object-fit: cover; border-radius: 15px; }
+        .card h3 { margin: 15px 0 5px; font-size: 1.2rem; }
+        .card .price { color: var(--primary); font-weight: bold; font-size: 1.3rem; }
+        
+        .btn-add-cart {
+            width: 100%; margin-top: 15px; padding: 12px; border: none;
+            background: #fff0f5; color: var(--primary); font-weight: 600;
+            border-radius: 12px; cursor: pointer; transition: 0.3s;
+        }
+        .btn-add-cart:hover { background: var(--primary); color: white; }
+
+        /* --- About Us --- */
+        .about-container { display: flex; align-items: center; gap: 50px; flex-wrap: wrap; }
+        .about-img { flex: 1; min-width: 300px; border-radius: 20px; }
+        .about-text { flex: 1; min-width: 300px; }
+
+        /* --- Contact --- */
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .contact-item { background: white; padding: 30px; border-radius: 20px; text-align: center; }
+        .contact-item i { font-size: 30px; color: var(--primary); margin-bottom: 15px; }
+
+        /* --- Cart Sidebar --- */
+        #cart-sidebar {
+            position: fixed; right: -400px; top: 0; width: 380px; height: 100%;
+            background: white; z-index: 2000; box-shadow: -5px 0 30px rgba(0,0,0,0.1);
+            padding: 30px; transition: 0.4s; display: flex; flex-direction: column;
+        }
+        #cart-sidebar.active { right: 0; }
+        .cart-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+        .cart-items-list { flex: 1; overflow-y: auto; padding-top: 20px; }
+        .cart-item { display: flex; gap: 15px; align-items: center; margin-bottom: 20px; }
+        .cart-item img { width: 60px; height: 60px; border-radius: 10px; object-fit: cover; }
+        .btn-checkout {
+            background: #25d366; color: white; border: none; padding: 15px;
+            border-radius: 12px; font-weight: bold; cursor: pointer; margin-top: 20px;
+            display: flex; justify-content: center; align-items: center; gap: 10px; text-decoration: none;
         }
 
-        button{
-            width:100%;
-            padding:14px;
-            border:none;
-            border-radius:12px;
-            background:linear-gradient(to right, #ff1493, #ff69b4);
-            color:white;
-            font-size:16px;
-            font-weight:bold;
-            cursor:pointer;
-            transition:0.3s;
+        /* --- Overlay --- */
+        #overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.4); z-index: 1500; backdrop-filter: blur(3px);
         }
 
-        button:hover{
-            transform:scale(1.03);
+        /* --- Modal --- */
+        .modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6); z-index: 3000; justify-content: center; align-items: center;
         }
+        .modal-content { background: white; padding: 30px; border-radius: 25px; width: 90%; max-width: 450px; }
 
-        p{
-            text-align:center;
-            margin-top:15px;
-        }
+        footer { background: #ffeef5; padding: 40px; text-align: center; color: #888; }
 
-        a{
-            color:#ff1493;
-            text-decoration:none;
-            font-weight:bold;
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            #cart-sidebar { width: 100%; right: -100%; }
         }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <div class="flower">🌸</div>
-    <h2>Login</h2>
-
-    <form id="loginForm">
-
-        <div class="input-box">
-            <i class="fa-solid fa-envelope"></i>
-            <input type="email" placeholder="Email" required>
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo">🌸 FloralNest</a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#shop">Shop</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <div class="cart-icon" onclick="toggleCart(true)">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="badge" id="cart-count">0</span>
+            </div>
+            <button class="btn-upload" onclick="toggleModal(true)">
+                <i class="fa-solid fa-plus"></i> Add
+            </button>
         </div>
+    </nav>
 
-        <div class="input-box">
-            <i class="fa-solid fa-lock"></i>
-            <input type="password" placeholder="Password" required>
+    <!-- Hero -->
+    <div class="hero" id="home">
+        <h1>Beautiful Blooms, Delivered.</h1>
+        <p>Fresh hand-picked bouquets for your every occasion.</p>
+    </div>
+
+    <!-- Shop Section -->
+    <section id="shop">
+        <h2 class="section-title">Our Collection</h2>
+        <div id="product-grid">
+            <!-- Product 1 (Static) -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=500&q=60">
+                <h3>Pink Dream Bouquet</h3>
+                <p class="price">Rs. 3,500</p>
+                <button class="btn-add-cart" onclick="addToCart('Pink Dream Bouquet', 3500, 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=500&q=60')">Add to Cart</button>
+            </div>
+            <!-- Product 2 (Static) -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=500&q=60">
+                <h3>White Elegance</h3>
+                <p class="price">Rs. 4,200</p>
+                <button class="btn-add-cart" onclick="addToCart('White Elegance', 4200, 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=500&q=60')">Add to Cart</button>
+            </div>
         </div>
+    </section>
 
-        <button type="submit">Login</button>
-    </form>
+    <!-- About Section -->
+    <section id="about" style="background: white;">
+        <div class="about-container">
+            <img src="https://images.unsplash.com/photo-1519336367661-eba9c1dfa5e9?auto=format&fit=crop&w=600&q=80" class="about-img">
+            <div class="about-text">
+                <h2 style="font-family: 'Playfair Display'; font-size: 32px; margin-bottom: 20px;">Our Story</h2>
+                <p>Welcome to FloralNest. We specialize in creating artistic floral arrangements that capture emotions. Our flowers are sourced daily to ensure the highest quality and freshness for our customers in Sri Lanka.</p>
+            </div>
+        </div>
+    </section>
 
-    <p>Don't have an account? <a href="register.html">Register</a></p>
-</div>
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title">Contact Us</h2>
+        <div class="contact-grid">
+            <div class="contact-item">
+                <i class="fa-solid fa-phone"></i>
+                <h3>Phone</h3>
+                <p>+94 77 699 1197</p>
+            </div>
+            <div class="contact-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <h3>Location</h3>
+                <p>Flower Lane, Colombo</p>
+            </div>
+            <div class="contact-item">
+                <i class="fa-solid fa-envelope"></i>
+                <h3>Email</h3>
+                <p>info@floralnest.com</p>
+            </div>
+        </div>
+    </section>
 
-<script>
-document.getElementById("loginForm").addEventListener("submit", function(event){
-    event.preventDefault(); // stop refresh
+    <!-- Cart Sidebar -->
+    <div id="overlay" onclick="toggleCart(false)"></div>
+    <div id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Shopping Cart</h3>
+            <i class="fa-solid fa-xmark" style="cursor:pointer; font-size: 24px;" onclick="toggleCart(false)"></i>
+        </div>
+        <div id="cart-items-list" class="cart-items-list">
+            <p style="text-align:center; color:#999; margin-top:20px;">Your cart is empty</p>
+        </div>
+        <div style="border-top: 1px solid #eee; padding-top: 20px;">
+            <div style="display:flex; justify-content:space-between; font-weight:bold; font-size: 1.2rem;">
+                <span>Total:</span>
+                <span>Rs. <span id="cart-total">0</span></span>
+            </div>
+            <button class="btn-checkout" onclick="placeOrder()">
+                <i class="fa-brands fa-whatsapp"></i> Order via WhatsApp
+            </button>
+        </div>
+    </div>
 
-    // redirect to home page
-    window.location.href = "index.html";
-});
-</script>
+    <!-- Upload Modal -->
+    <div id="upload-modal" class="modal">
+        <div class="modal-content">
+            <h3 style="margin-bottom: 20px; color: var(--primary);">Add New Bouquet</h3>
+            <input type="text" id="p-name" placeholder="Name" style="width:100%; padding:12px; margin-bottom:15px; border:1px solid #ddd; border-radius:10px;">
+            <input type="number" id="p-price" placeholder="Price (LKR)" style="width:100%; padding:12px; margin-bottom:15px; border:1px solid #ddd; border-radius:10px;">
+            
+            <label style="display:block; margin-bottom:5px; font-size:0.8rem; color:#888;">Upload Image:</label>
+            <input type="file" id="p-img-file" accept="image/*" style="width:100%; padding:12px; margin-bottom:20px; border:1px solid #ddd; border-radius:10px; background:#f9f9f9;">
+            
+            <div style="display:flex; gap:10px;">
+                <button class="btn-upload" style="flex:1" onclick="addNewProduct()">Add to Shop</button>
+                <button style="flex:1; border:none; background:#eee; border-radius:50px; cursor:pointer;" onclick="toggleModal(false)">Cancel</button>
+            </div>
+        </div>
+    </div>
 
+    <footer>
+        <p>&copy; 2026 FloralNest. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        let cart = [];
+        const waNumber = "94776991197";
+
+        // Loads custom products from localStorage when the page refreshes
+        window.onload = function() {
+            const savedProducts = JSON.parse(localStorage.getItem('customProducts')) || [];
+            savedProducts.forEach(product => {
+                renderProductCard(product.name, product.price, product.img);
+            });
+        };
+
+        function toggleCart(show) {
+            document.getElementById("cart-sidebar").classList.toggle("active", show);
+            document.getElementById("overlay").style.display = show ? "block" : "none";
+        }
+
+        function toggleModal(show) {
+            document.getElementById("upload-modal").style.display = show ? "flex" : "none";
+        }
+
+        function addToCart(name, price, img) {
+            cart.push({ name, price, img });
+            updateCartUI();
+            toggleCart(true);
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const list = document.getElementById("cart-items-list");
+            const count = document.getElementById("cart-count");
+            const total = document.getElementById("cart-total");
+            
+            count.innerText = cart.length;
+            
+            if(cart.length === 0) {
+                list.innerHTML = `<p style="text-align:center; color:#999; margin-top:20px;">Your cart is empty</p>`;
+                total.innerText = "0";
+                return;
+            }
+
+            let totalVal = 0;
+            list.innerHTML = "";
+            cart.forEach((item, index) => {
+                totalVal += item.price;
+                list.innerHTML += `
+                    <div class="cart-item">
+                        <img src="${item.img}">
+                        <div style="flex:1">
+                            <h4 style="font-size:0.9rem;">${item.name}</h4>
+                            <p style="color:var(--primary); font-weight:bold;">Rs. ${item.price}</p>
+                        </div>
+                        <i class="fa-solid fa-trash" style="color:#ddd; cursor:pointer;" onclick="removeFromCart(${index})"></i>
+                    </div>
+                `;
+            });
+            total.innerText = totalVal.toLocaleString();
+        }
+
+        function placeOrder() {
+            if(cart.length === 0) return alert("Cart is empty!");
+            
+            let msg = "🌸 *New Order from FloralNest* 🌸%0A%0A";
+            let total = 0;
+            cart.forEach((item, i) => {
+                msg += `${i+1}. ${item.name} - Rs. ${item.price}%0A`;
+                total += item.price;
+            });
+            msg += `%0A💰 *Total: Rs. ${total}*%0A%0APlease confirm my order.`;
+            
+            window.open(`https://wa.me/${waNumber}?text=${msg}`, "_blank");
+        }
+
+        // Helper function to create the HTML for a product card
+        function renderProductCard(name, price, imgData) {
+            const grid = document.getElementById("product-grid");
+            const div = document.createElement("div");
+            div.className = "card";
+            div.innerHTML = `
+                <img src="${imgData}">
+                <h3>${name}</h3>
+                <p class="price">Rs. ${price}</p>
+                <button class="btn-add-cart" onclick="addToCart('${name}', ${price}, '${imgData}')">Add to Cart</button>
+            `;
+            grid.prepend(div);
+        }
+
+        // Logic to read local image file and save product data to localStorage
+        function addNewProduct() {
+            const name = document.getElementById("p-name").value;
+            const price = parseInt(document.getElementById("p-price").value);
+            const fileInput = document.getElementById("p-img-file");
+            const file = fileInput.files[0];
+
+            if(!name || !price || !file) return alert("Fill all fields and select an image file");
+
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                const imgData = e.target.result; 
+
+                // Add to UI
+                renderProductCard(name, price, imgData);
+
+                // Save to localStorage
+                const savedProducts = JSON.parse(localStorage.getItem('customProducts')) || [];
+                savedProducts.push({ name, price, img: imgData });
+                localStorage.setItem('customProducts', JSON.stringify(savedProducts));
+
+                toggleModal(false);
+                
+                // Reset inputs
+                document.getElementById("p-name").value = "";
+                document.getElementById("p-price").value = "";
+                document.getElementById("p-img-file").value = "";
+            };
+
+            reader.readAsDataURL(file);
+        }
+    </script>
 </body>
 </html>

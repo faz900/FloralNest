@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - FloralNest</title>
 
+    <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <style>
@@ -12,7 +13,7 @@
             margin:0;
             padding:0;
             box-sizing:border-box;
-            font-family: Arial, sans-serif;
+            font-family: 'Poppins', Arial, sans-serif;
         }
 
         body{
@@ -25,7 +26,7 @@
             position:relative;
         }
 
-        /* Background circles */
+        /* Decorative Background Circles */
         body::before{
             content:"";
             position:absolute;
@@ -61,14 +62,8 @@
         }
 
         @keyframes fadeIn{
-            from{
-                opacity:0;
-                transform:translateY(30px);
-            }
-            to{
-                opacity:1;
-                transform:translateY(0);
-            }
+            from{ opacity:0; transform:translateY(30px); }
+            to{ opacity:1; transform:translateY(0); }
         }
 
         h2{
@@ -76,6 +71,12 @@
             color:#ff1493;
             margin-bottom:25px;
             font-size:30px;
+        }
+
+        .flower{
+            text-align:center;
+            font-size:40px;
+            margin-bottom:10px;
         }
 
         .input-box{
@@ -103,6 +104,7 @@
 
         .input-box input:focus{
             box-shadow:0 0 8px #ff69b4;
+            outline: none;
         }
 
         button{
@@ -138,12 +140,6 @@
         a:hover{
             text-decoration:underline;
         }
-
-        .flower{
-            text-align:center;
-            font-size:40px;
-            margin-bottom:10px;
-        }
     </style>
 </head>
 <body>
@@ -152,7 +148,8 @@
     <div class="flower">🌸</div>
     <h2>FloralNest</h2>
 
-    <form>
+    <!-- Added id="loginForm" to target it with JavaScript -->
+    <form id="loginForm">
         <div class="input-box">
             <i class="fa-solid fa-envelope"></i>
             <input type="email" placeholder="Email Address" required>
@@ -168,6 +165,18 @@
 
     <p>Don't have an account? <a href="register.html">Register</a></p>
 </div>
+
+<script>
+    // Listen for the form submission
+    document.getElementById('loginForm').addEventListener('submit', function(event) {
+        // Prevent the form from refreshing the page
+        event.preventDefault(); 
+        
+        // Redirect to your home page
+        // Make sure your home page file is named exactly "home.html"
+        window.location.href = "home.html";
+    });
+</script>
 
 </body>
 </html>
