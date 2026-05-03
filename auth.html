@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloralNest Authentication</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #ffd1dc, #fff0f5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            width: 350px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            color: #ff1493;
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+        }
+
+        .tabs button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            cursor: pointer;
+            background: #f8c8dc;
+            font-weight: bold;
+        }
+
+        .tabs button.active {
+            background: #ff1493;
+            color: white;
+        }
+
+        form {
+            display: none;
+        }
+
+        form.active {
+            display: block;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background: #ff1493;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background: #e60073;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>FloralNest</h2>
+
+    <div class="tabs">
+        <button class="active" onclick="showForm('login')">Login</button>
+        <button onclick="showForm('register')">Register</button>
+    </div>
+
+    <!-- Login Form -->
+    <form id="login" class="active">
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Password" required>
+        <button type="submit" class="submit-btn">Login</button>
+    </form>
+
+    <!-- Register Form -->
+    <form id="register">
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Password" required>
+        <input type="password" placeholder="Confirm Password" required>
+        <button type="submit" class="submit-btn">Register</button>
+    </form>
+</div>
+
+<script>
+function showForm(formId) {
+    let forms = document.querySelectorAll("form");
+    let buttons = document.querySelectorAll(".tabs button");
+
+    forms.forEach(form => form.classList.remove("active"));
+    buttons.forEach(btn => btn.classList.remove("active"));
+
+    document.getElementById(formId).classList.add("active");
+
+    if(formId === "login") {
+        buttons[0].classList.add("active");
+    } else {
+        buttons[1].classList.add("active");
+    }
+}
+</script>
+
+</body>
+</html>
